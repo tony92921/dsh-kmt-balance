@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build and packaging output
+dist/
+*.tgz
+
+# OS metadata
+.DS_Store
+
+# Local credentials, runtime state and scratch probes (never commit)
+kmt-keys.json
+kmt-token.json
+kmt-trace.log
+_probe-*.mjs
+
+# NOTE: lib/ is intentionally NOT ignored: package.json "files" publishes
+# lib/index.js and lib/client.js, so those build artifacts must stay trackable.

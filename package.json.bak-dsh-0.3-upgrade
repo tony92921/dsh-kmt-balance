@@ -1,0 +1,92 @@
+{
+  "name": "dsh-kmt-balance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DSH 快米兔余额：输入框下方余额条与插件账户设置",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0-rc.2 <0.3.0-0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify:client": "node scripts/verify-client-activation.mjs",
+    "verify:host": "node scripts/verify-host-recovery-policy.mjs",
+    "verify:view": "node scripts/verify-entry-view.mjs",
+    "verify:console": "node scripts/verify-open-console-attach.mjs",
+    "verify:account": "node scripts/verify-account-sync.mjs",
+    "verify:keys": "node scripts/verify-key-service.mjs",
+    "verify:codec": "node scripts/verify-strict-codec-feasibility.mjs",
+    "doctor:list": "node scripts/dsh-plugin-doctor.mjs --profile desktop --list",
+    "doctor:backups": "node scripts/dsh-plugin-doctor.mjs --profile desktop --backups",
+    "pack": "npm pack --pack-destination dist",
+    "verify:routes": "node scripts/verify-key-routes.mjs",
+    "verify:harness": "node scripts/verify-harness-self-test.mjs",
+    "verify:store": "node scripts/verify-store-path.mjs",
+    "verify:runtime": "node scripts/verify-runtime-provider.mjs",
+    "verify:registration": "node scripts/verify-runtime-registration.mjs",
+    "verify:externals": "node scripts/verify-externals.mjs",
+    "verify:volatile": "node scripts/verify-volatile-form.mjs",
+    "verify:refresh": "node scripts/verify-token-refresh.mjs",
+    "verify:all": "npm run -s typecheck && npm run -s build && npm run -s verify:client && npm run -s verify:host && npm run -s verify:view && npm run -s verify:console && npm run -s verify:account && npm run -s verify:keys && npm run -s verify:store && npm run -s verify:routes && npm run -s verify:harness && npm run -s verify:runtime && npm run -s verify:registration && npm run -s verify:externals && npm run -s verify:volatile && npm run -s verify:refresh"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.4",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.1-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.0-rc.2",
+    "@deepseek-ai/schemastery": ">=3.18.1 <4.0.0",
+    "@earendil-works/pi-ai": "^1.1.0"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": ">=3.18.1 <4.0.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/dsh-api-gateway": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-client-locale": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-typert-registry": "0.2.0-rc.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "~18.3.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsdown": "^0.22.2",
+    "typescript": "6.0.3"
+  }
+}

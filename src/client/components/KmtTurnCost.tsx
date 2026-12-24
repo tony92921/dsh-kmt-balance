@@ -48,28 +48,39 @@ export function KmtTurnCost({ messageId, useTurnSpend, useModelPrices, t }: KmtT
   }
 
   const { value } = result
-  const cost = formatCnyCost(value.totalCny)
-  const auxiliary = value.auxiliaryCny > 0
-    ? t('cost.auxiliary', { cost: formatCnyCost(value.auxiliaryCny) })
-    : ''
-  const title = t('cost.tip', {
-    model: value.model,
-    tier: value.tier,
-    input: countText(value.inputTokens),
-    cacheRead: countText(value.cacheReadTokens),
-    cacheWrite: countText(value.cacheWriteTokens),
-    output: countText(value.outputTokens),
-    aux: auxiliary,
-  })
+  const hasAux = value.auxiliary.length > 0
+  const mainText = formatCnyCost(value.mainCny)
+  const auxText = formatCnyCost(value.auxiliaryCny)
+  const label = value.mainPriced && hasAux
+    ? t('cost.turnSpendSplit', { main: mainText, sub: auxText })
+    : !value.mainPriced && hasAux
+      ? t('cost.turnSpendSubOnly', { sub: auxText })
+      : t('cost.turnSpend', { cost: formatCnyCost(value.totalCny) })
+  const auxiliary = hasAux ? t('cost.auxiliary', { cost: auxText }) : ''
+  const title = value.mainPriced
+    ? t('cost.tip', {
+      model: value.model,
+      tier: value.tier,
+      input: countText(value.inputTokens),
+      cacheRead: countText(value.cacheReadTokens),
+      cacheWrite: countText(value.cacheWriteTokens),
+      output: countText(value.outputTokens),
+      aux: auxiliary,
+    })
+    : t('cost.tipSubOnly', {
+      models: [...new Set(value.auxiliary.map((call) => call.model))].join(', '),
+      sub: auxText,
+    })
   return (
     <span
       className="dshkmt-turn-cost"
       data-turn-cost="estimated"
       data-cost-cny={String(Number(value.totalCny.toFixed(8)))}
+      data-main-cny={String(Number(value.mainCny.toFixed(8)))}
       data-aux-cny={String(Number(value.auxiliaryCny.toFixed(8)))}
       title={title}
     >
-      {t('cost.turnSpend', { cost })}
+      {label}
     </span>
   )
 }

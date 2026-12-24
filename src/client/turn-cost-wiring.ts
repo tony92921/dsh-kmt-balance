@@ -60,7 +60,7 @@ function auxiliaryCallsForTurn(
   const boundaries = turnBoundaries(snapshot)
   const calls: TurnCostAuxiliaryCall[] = []
   for (const record of records) {
-    if (record.sessionId !== sessionId) continue
+    if (record.sessionId !== sessionId && record.parentSession !== sessionId) continue
     const target = boundaries.find((boundary) => boundary.end >= record.startedAt)
     if (target?.turn !== turn) continue
     calls.push({

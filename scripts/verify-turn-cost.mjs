@@ -340,8 +340,8 @@ const combined = renderToStaticMarkup(React.createElement(componentMod.KmtTurnCo
     }],
   }),
 }))
-check(combined.includes('快米兔 · 本轮消耗 ¥0.0313'), 'title-generation usage is included in the turn total (0.0306 + 0.0007)')
-check(combined.includes('data-cost-cny="0.031288"') && combined.includes('data-aux-cny="0.000733"'), 'combined and auxiliary raw CNY totals are exposed')
+check(combined.includes('快米兔 · 本轮消耗 主 ¥0.0306，子 ¥0.0007'), 'title-generation usage is shown separately from the main spend')
+check(combined.includes('data-cost-cny="0.031288"') && combined.includes('data-main-cny="0.030555"') && combined.includes('data-aux-cny="0.000733"'), 'combined, main and auxiliary raw CNY totals are exposed')
 check(combined.includes('含辅助调用 ¥0.0007'), 'the tooltip discloses the auxiliary title-generation cost')
 
 const foreign = renderToStaticMarkup(React.createElement(componentMod.KmtTurnCost, {

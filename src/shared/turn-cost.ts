@@ -71,12 +71,16 @@ export interface AuxiliaryTurnCostLine extends TurnCostLine {
 
 /** Combined main plus auxiliary CNY breakdown for one Turn. */
 export interface TurnCostBreakdown extends TurnCostLine {
-  /** Main conversation call subtotal (equal to `totalCny` without auxiliaries). */
+  /** Main conversation call subtotal (0 when the main route is not Kuaimitu). */
   readonly mainCny: number
-  /** Sum of auxiliary calls folded into this Turn. */
+  /** Whether the main conversation call itself was priced as Kuaimitu. */
+  readonly mainPriced: boolean
+  /** Sum of auxiliary / subagent calls folded into this Turn. */
   readonly auxiliaryCny: number
-  /** Priced auxiliary calls in the order they were observed. */
+  /** Priced auxiliary / subagent calls in the order they were observed. */
   readonly auxiliary: readonly AuxiliaryTurnCostLine[]
+  /** Auxiliary calls skipped because no matching price or tier was available. */
+  readonly skippedAuxiliary: number
 }
 
 /** Why a Turn could not be priced. */
@@ -513,26 +517,60 @@ export function estimateTurnCost(
   prices: Readonly<Record<string, ModelPriceView>>,
 ): TurnCostResult {
   const main = estimateCall(facts.usage, facts.at, prices)
-  if (!main.ok) return main
   const auxiliary: AuxiliaryTurnCostLine[] = []
   let auxiliaryCny = 0
+  let skippedAuxiliary = 0
+  // Every auxiliary / subagent call is priced on its own route, so several
+  // different models inside one Turn are summed rather than rejected as
+  // `multiple-models` (which only applies within a single call's routes).
   for (const call of facts.auxiliary ?? []) {
     const priced = estimateCall(call.usage, call.at, prices)
     if (!priced.ok) {
-      if (priced.reason === 'non-kuaimitu' || priced.reason === 'no-route') continue
-      return priced
+      skippedAuxiliary++
+      continue
     }
     auxiliary.push({ purpose: call.purpose, ...priced.value })
     auxiliaryCny += priced.value.totalCny
+  }
+  if (!main.ok) {
+    // A non-Kuaimitu main route is fine when a subagent on this Turn spent
+    // Kuaimitu credits — the UI can show the subagent share on its own.
+    if (main.reason !== 'non-kuaimitu' && main.reason !== 'no-route') return main
+    if (auxiliary.length === 0) return main
+    const first = auxiliary[0] as AuxiliaryTurnCostLine
+    return {
+      ok: true,
+      value: {
+        provider: first.provider,
+        model: first.model,
+        tier: '',
+        inputTokens: 0,
+        cacheReadTokens: 0,
+        cacheWriteTokens: 0,
+        outputTokens: 0,
+        inputCny: 0,
+        outputCny: 0,
+        cacheReadCny: 0,
+        cacheWriteCny: 0,
+        totalCny: auxiliaryCny,
+        mainCny: 0,
+        mainPriced: false,
+        auxiliaryCny,
+        auxiliary,
+        skippedAuxiliary,
+      },
+    }
   }
   return {
     ok: true,
     value: {
       ...main.value,
       mainCny: main.value.totalCny,
+      mainPriced: true,
       auxiliaryCny,
       totalCny: main.value.totalCny + auxiliaryCny,
       auxiliary,
+      skippedAuxiliary,
     },
   }
 }

@@ -228,7 +228,12 @@ export interface AuxiliaryTokenUsage {
 export interface AuxiliaryUsageRecord extends AuxiliaryTokenUsage {
   /** Session whose request triggered this call. */
   sessionId: string
-  /** DSH request purpose, e.g. `session-title`. */
+  /**
+   * Parent session for a subagent model call. The subagent runs in its own
+   * Session, so the parent's reply can only attribute the spend through this.
+   */
+  parentSession?: string
+  /** DSH request purpose, e.g. `session-title` or `subagent`. */
   purpose: string
   provider: string
   model: string

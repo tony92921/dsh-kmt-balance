@@ -28,6 +28,9 @@ function sanitize(value: unknown): AuxiliaryUsageRecord | undefined {
   const row = value as Record<string, unknown>
   if (typeof row.sessionId !== 'string' || row.sessionId === '') return undefined
   if (typeof row.purpose !== 'string' || row.purpose === '') return undefined
+  const parentSession = row.parentSession === undefined ? undefined
+    : typeof row.parentSession === 'string' && row.parentSession !== '' ? row.parentSession : undefined
+  if (row.parentSession !== undefined && parentSession === undefined) return undefined
   if (typeof row.provider !== 'string' || row.provider === '') return undefined
   if (typeof row.model !== 'string' || row.model === '') return undefined
   const startedAt = finiteTime(row.startedAt)
@@ -42,6 +45,7 @@ function sanitize(value: unknown): AuxiliaryUsageRecord | undefined {
   if (row.cacheWriteTokens !== undefined && cacheWriteTokens === undefined) return undefined
   return {
     sessionId: row.sessionId,
+    ...parentSession === undefined ? {} : { parentSession },
     purpose: row.purpose,
     provider: row.provider,
     model: row.model,

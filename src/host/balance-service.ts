@@ -278,6 +278,8 @@ export class BalanceService extends TypertRemoteService {
   private readonly pricesStore: ModelPriceStore
   /** Auxiliary model calls (title generation etc.) not in TurnTokenUsage. */
   private readonly auxUsageStore: AuxiliaryUsageStore
+  /** child Session id -> parent Session id, captured when subagents are created. */
+  private readonly subagentParents = new Map<string, string>()
   /**
    * Rebuilds the runtime routes from `ref -> model ids`.
    *
@@ -308,6 +310,23 @@ export class BalanceService extends TypertRemoteService {
     this.capabilitiesStore = new ModelCapabilityStore(this.tokenFile)
     this.pricesStore = new ModelPriceStore(this.tokenFile)
     this.auxUsageStore = new AuxiliaryUsageStore(this.tokenFile)
+    // `session/created` is contributed by the session store plugin, so it is
+    // not in this package's static Events type; dispatch through a narrow cast.
+    const onSessionCreated = ctx.on as unknown as (
+      event: 'session/created',
+      listener: (session: { header?: { id?: string; origin?: string; parentSession?: string } }) => void,
+      options?: { global?: boolean },
+    ) => () => void
+    ctx.effect(() => onSessionCreated('session/created', (session) => {
+      const header = session?.header
+      if (header?.origin === 'subagent' && typeof header.id === 'string' && typeof header.parentSession === 'string') {
+        this.subagentParents.set(header.id, header.parentSession)
+        if (this.subagentParents.size > 2_000) {
+          const oldest = this.subagentParents.keys().next().value
+          if (oldest !== undefined) this.subagentParents.delete(oldest)
+        }
+      }
+    }, { global: true }), 'dsh-kmt-balance: subagent parent map')
     ctx.effect(() => ctx.on('llm/stream', (options, next) => {
       return this.interceptAuxiliaryStream(options, next)
     }, { global: true }), 'dsh-kmt-balance: auxiliary usage')
@@ -460,22 +479,45 @@ export class BalanceService extends TypertRemoteService {
    * Observe auxiliary model calls (not ordinary conversation steps) so their
    * Kuaimitu usage can be folded into the triggering Turn's displayed cost.
    */
+  /** Resolve the parent Session of a subagent session, if any. */
+  private parentSessionOf(sessionId: string): string | undefined {
+    const cached = this.subagentParents.get(sessionId)
+    if (cached !== undefined) return cached
+    try {
+      const sessions = (this.ctx as unknown as { get(name: string): unknown }).get('sessions') as
+        | { get(id: string): { header?: { origin?: string; parentSession?: string } } | undefined }
+        | undefined
+      const header = sessions?.get(sessionId)?.header
+      if (header?.origin === 'subagent' && typeof header.parentSession === 'string') {
+        this.subagentParents.set(sessionId, header.parentSession)
+        return header.parentSession
+      }
+    } catch {
+      // A missing sessions service just means subagent attribution is unavailable.
+    }
+    return undefined
+  }
+
   private interceptAuxiliaryStream(
     options: Pick<GenerateOptions, 'provider' | 'model'> & { readonly sessionId?: unknown; readonly purpose?: unknown },
     next: () => AsyncIterable<StreamChunk>,
   ): AsyncIterable<StreamChunk> {
     const purpose = typeof options.purpose === 'string' ? options.purpose : undefined
     const sessionId = typeof options.sessionId === 'string' ? options.sessionId : undefined
-    if (purpose === undefined || sessionId === undefined || !KUAIMITU_PROVIDERS.has(options.provider)) {
-      return next()
-    }
+    const parentSession = sessionId === undefined ? undefined : this.parentSessionOf(sessionId)
+    const isSubagent = parentSession !== undefined
+    if (sessionId === undefined || !KUAIMITU_PROVIDERS.has(options.provider)) return next()
+    // Ordinary auxiliary calls carry a `purpose`; subagent model calls do not,
+    // but their Session has a parentSession linking them to the triggering Turn.
+    if (!isSubagent && purpose === undefined) return next()
     const startedAt = Date.now()
     const stream = next()
     return observeAuxiliaryStream(stream, (usage) => {
       try {
         this.auxUsageStore.add({
           sessionId,
-          purpose,
+          ...parentSession === undefined ? {} : { parentSession },
+          purpose: purpose ?? 'subagent',
           provider: options.provider,
           model: options.model,
           startedAt,

@@ -73,7 +73,9 @@ check(bothDown.quota === undefined && bothDown.requestCount === undefined, 'netw
 
 // --- account detail copy ----------------------------------------------------
 const locales = load('src/client/locales.ts')
-const accountDetail = load('src/client/components/KmtAccountDetail.tsx')
+const accountDetail = load('src/client/components/KmtAccountDetail.tsx', {
+  './KmtUsageChart': { KmtUsageChart: () => null },
+})
 const React = realRequire('react')
 const { renderToStaticMarkup } = realRequire('react-dom/server')
 const dict = locales.zh

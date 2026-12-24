@@ -93,11 +93,10 @@ export function KmtComposerDock({ t, remote, openSettings, useProjection }: KmtC
   const { view, snapshot, busy, fmt, refreshQuietly } = useBalanceCard(
     owned ? remote : undefined,
   )
+  const [open, setOpen] = useState(false)
   // The 30-day chart is fetched only while the panel is open; closing it stops
   // asking for log pages without cancelling a shared in-flight read.
   const dailyUsage = useDailyUsage(owned ? remote : undefined, open)
-
-  const [open, setOpen] = useState(false)
   const [settingsFailed, setSettingsFailed] = useState(false)
   const rootRef = useRef<HTMLSpanElement | null>(null)
   const panelRef = useRef<HTMLDivElement | null>(null)

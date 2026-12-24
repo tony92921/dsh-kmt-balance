@@ -13,7 +13,7 @@ const react={
 }
 const compile=(file,require)=>{const out={};const js=ts.transpileModule(fs.readFileSync(new URL(file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;new Function('require','exports',js)(require,out);return out}
 const reducer=compile('../src/shared/entry-view.ts',()=>{throw Error('Unexpected runtime import')})
-const {useBalanceCard}=compile('../src/client/useBalanceCard.ts',id=>id==='react'?react:reducer)
+const {useBalanceCard}=compile('../src/client/useBalanceCard.ts',id=>id==='react'?react:id==='./useDailyUsage'?{invalidateDailyUsage(){}}:reducer)
 let intervalId=0;const timers=new Map()
 globalThis.window={setInterval(fn,ms){timers.set(++intervalId,{fn,ms});return intervalId},clearInterval(id){timers.delete(id)}}
 const instances=[]

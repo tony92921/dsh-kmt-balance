@@ -111,7 +111,7 @@ export function KmtUsageChart({ days, t }: { days: readonly DailyUsagePoint[]; t
             {[0, Math.floor((days.length - 1) / 2), days.length - 1].map((i) => (
               <text key={i} x={LEFT + i * step} y={H - 5}
                 textAnchor={i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle'}
-                fontSize="7.5" fill="currentColor" fillOpacity="0.55">{shortDate(days[i].date)}</text>
+                fontSize="7.5" fill="currentColor" fillOpacity="0.55">{shortDate(days[i]?.date ?? '')}</text>
             ))}
             {days.map((day, i) => (
               <rect key={day.date} x={LEFT + i * step - step / 2} y={TOP} width={Math.max(step, 2)} height={PLOT_H}

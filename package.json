@@ -1,7 +1,6 @@
 {
   "name": "dsh-kmt-balance",
   "version": "1.0.0",
-  "private": true,
   "description": "DSH 快米兔余额：输入框下方余额条与插件账户设置",
   "license": "MIT",
   "type": "module",
@@ -60,11 +59,12 @@
     "verify:auto-pricing": "node scripts/verify-auto-pricing.mjs",
     "verify:turn-cost": "node scripts/verify-turn-cost.mjs",
     "verify:today-settings": "node scripts/verify-today-settings.mjs",
+    "verify:daily-usage": "node scripts/verify-daily-usage.mjs",
     "verify:registration": "node scripts/verify-runtime-registration.mjs",
     "verify:externals": "node scripts/verify-externals.mjs",
     "verify:volatile": "node scripts/verify-volatile-form.mjs",
     "verify:refresh": "node scripts/verify-token-refresh.mjs",
-    "verify:all": "npm run -s typecheck && npm run -s build && npm run -s verify:client && npm run -s verify:host && npm run -s verify:view && npm run -s verify:console && npm run -s verify:account && npm run -s verify:keys && npm run -s verify:store && npm run -s verify:routes && npm run -s verify:harness && npm run -s verify:runtime && npm run -s verify:model-probe && npm run -s verify:model-pricing && npm run -s verify:auto-pricing && npm run -s verify:turn-cost && npm run -s verify:today-settings && npm run -s verify:registration && npm run -s verify:externals && npm run -s verify:volatile && npm run -s verify:refresh && npm run -s verify:compat && npm run -s verify:image-budget && npm run -s verify:renewal",
+    "verify:all": "npm run -s typecheck && npm run -s build && npm run -s verify:client && npm run -s verify:host && npm run -s verify:view && npm run -s verify:console && npm run -s verify:account && npm run -s verify:keys && npm run -s verify:store && npm run -s verify:routes && npm run -s verify:harness && npm run -s verify:runtime && npm run -s verify:model-probe && npm run -s verify:model-pricing && npm run -s verify:auto-pricing && npm run -s verify:turn-cost && npm run -s verify:today-settings && npm run -s verify:daily-usage && npm run -s verify:registration && npm run -s verify:externals && npm run -s verify:volatile && npm run -s verify:refresh && npm run -s verify:compat && npm run -s verify:image-budget && npm run -s verify:renewal",
     "verify:compat": "node scripts/verify-dsh-compat.mjs",
     "verify:image-budget": "node scripts/verify-image-budget.mjs",
     "verify:renewal": "node scripts/verify-session-renewal.mjs"

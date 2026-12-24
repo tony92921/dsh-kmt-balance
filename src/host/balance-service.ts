@@ -757,7 +757,7 @@ export class BalanceService extends TypertRemoteService {
     } catch (error) {
       if (isAuthFailure(error)) {
         const outcome = this.handleAuthFailure(false)
-        return { ok: false, error: outcome.error, days: [] }
+        return { ok: false, error: 'error' in outcome ? outcome.error : '登录已失效', days: [] }
       }
       return { ok: false, error: error instanceof Error ? error.message : String(error), days: [] }
     }

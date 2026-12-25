@@ -20,7 +20,7 @@
  * an internal helper, NOT as a scratch file: never delete it with a `_*.mjs`
  * cleanup wildcard.
  *
- * @module dsh-kmt-balance/scripts/_loader
+ * @module dsh-kmt-connect/scripts/_loader
  */
 
 import fs from 'node:fs'

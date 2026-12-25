@@ -40,7 +40,7 @@ const storeMod = load('src/host/model-price-store.ts')
 const plan = { write: [], clear: [] }
 
 const balanceMod = load('src/host/balance-service.ts', {
-  '../shared/balance-rpc': { BALANCE_NAMESPACE: 'dshKmtBalance', BALANCE_SERVICE: 'dshKmtBalance' },
+  '../shared/balance-rpc': { BALANCE_NAMESPACE: 'dshKmtConnect', BALANCE_SERVICE: 'dshKmtConnect' },
   '@deepseek-ai/dsh-typert-protocol': { TypertRemoteService: class {} },
   './token-file': { loadToken: () => ({}), resolveTokenFile: () => tokenFile, saveToken: () => {} },
   './token-refresh': { createGuardedRefresh: () => Object.assign(async () => {}, { stats: () => ({ failures: 0 }) }) },

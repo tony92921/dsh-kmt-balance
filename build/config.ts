@@ -8,7 +8,7 @@
  * lazy CJS factory:
  *
  * ```js
- * window.__ModuleLoader__.load({ id: 'dsh-kmt-balance', factory: (require) => {
+ * window.__ModuleLoader__.load({ id: 'dsh-kmt-connect', factory: (require) => {
  *   var module = { exports: {} }; var exports = module.exports
  *   ...bundle body...
  *   return module.exports
@@ -19,14 +19,14 @@
  * external and resolve through the shell's frozen module table; everything
  * else is inlined.
  *
- * @module dsh-kmt-balance/build
+ * @module dsh-kmt-connect/build
  */
 
 import { isBuiltin } from 'node:module'
 import type { UserConfig } from 'tsdown'
 
 /** Package name stamped into the loader registration and used as the bundle id. */
-export const CLIENT_BUNDLE_ID = 'dsh-kmt-balance'
+export const CLIENT_BUNDLE_ID = 'dsh-kmt-connect'
 
 /** Registration prefix for the single entry chunk. */
 function registrationBanner(): string {

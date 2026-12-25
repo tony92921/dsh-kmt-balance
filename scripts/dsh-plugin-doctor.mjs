@@ -36,7 +36,7 @@
  * Every mutation writes `<file>.bak-<timestamp>` first. Node built-ins only —
  * see the note on the YAML scanner below; nothing leaves the profile dir.
  *
- * @module dsh-kmt-balance/scripts/dsh-plugin-doctor
+ * @module dsh-kmt-connect/scripts/dsh-plugin-doctor
  */
 
 import { readFile, writeFile, copyFile, readdir, rm, access } from 'node:fs/promises'

@@ -1,5 +1,5 @@
 /**
- * Host half of `dsh-kmt-balance`.
+ * Host half of `dsh-kmt-connect`.
  *
  * Two jobs, both confined to the Host:
  *
@@ -10,7 +10,7 @@
  *     WorkBuddy does, so they exist exactly while this plugin is enabled and
  *     never appear in the Models page as editable profiles.
  *
- * @module dsh-kmt-balance
+ * @module dsh-kmt-connect
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -23,7 +23,7 @@ import { routeSpecs } from './host/runtime-provider'
 import { catalogOf, modelsToWrite } from './host/model-catalog'
 
 /** Package name, Client factory id and root Loader row id. */
-export const name = 'dsh-kmt-balance'
+export const name = 'dsh-kmt-connect'
 /**
  * Cordis services required before this plugin may activate.
  *
@@ -58,7 +58,7 @@ export const inject = ['typert', 'llm', 'settings']
  * ```
  *
  * So `z.object({})` — the schema an earlier attempt shipped — produced NO
- * namespace at all, the models page found `namespaces.get('dsh-kmt-balance')`
+ * namespace at all, the models page found `namespaces.get('dsh-kmt-connect')`
  * undefined, marked every route "not configured", and dropped them from the list.
  * The trace confirmed it: `settingsNs-present=false count=33`.
  *
@@ -180,7 +180,7 @@ async function mountRoutes(ctx: Context, balance: BalanceService): Promise<void>
 
   // Installed before anything else: this disposer must exist even if the first
   // mount finds nothing to register.
-  ctx.effect(() => () => { disposeRoutes?.() }, 'dsh-kmt-balance: kuaimitu routes')
+  ctx.effect(() => () => { disposeRoutes?.() }, 'dsh-kmt-connect: kuaimitu routes')
   trace('effect installed')
 
   /**
@@ -246,7 +246,7 @@ async function mountRoutes(ctx: Context, balance: BalanceService): Promise<void>
     trace(`adapters=${(probe.listProviders?.() ?? []).map((e) => e.id).join(',') || '(empty)'}`)
     // THE DECIDING QUESTION. The models page only renders a provider whose
     // `settingsNs` exists in `settings.describe()`, so list what the service
-    // actually serves. If `dsh-kmt-balance` is absent here, no Config export is
+    // actually serves. If `dsh-kmt-connect` is absent here, no Config export is
     // reaching it and the row is dropped as "not configured" regardless of how
     // well the adapter registered.
     //
@@ -345,7 +345,7 @@ export function apply(ctx: Context): void {
   // same key. Order matters: descriptors must be registered before the
   // service's `typertRemote` binding is discovered by the Gateway.
   ctx.typert.register({
-    package: 'dsh-kmt-balance',
+    package: 'dsh-kmt-connect',
     face: 'host',
     schemas: [],
     model: { services: [], events: [], objects: [] },
@@ -362,6 +362,6 @@ export function apply(ctx: Context): void {
   // installs its `ctx.effect` FIRST, synchronously, so the plugin's lifetime owns
   // the release even though the key listing itself is awaited.
   void mountRoutes(ctx, balance).catch((error) => {
-    ctx.logger?.warn?.('dsh-kmt-balance: route mount failed: %s', String(error))
+    ctx.logger?.warn?.('dsh-kmt-connect: route mount failed: %s', String(error))
   })
 }

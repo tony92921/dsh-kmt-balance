@@ -123,7 +123,7 @@ const slots = {
 check(
   jump.openSettingsSection({ label: () => '快米兔', get: (name) => name === 'slots' ? slots : undefined }) === true
     && entriesKey === 'sidebar.settings'
-    && openedId === 'dsh-kmt-balance',
+    && openedId === 'dsh-kmt-connect',
   'the primary route opens Settings on this plugin section through the shell store seat',
 )
 
@@ -172,7 +172,7 @@ check(
 )
 check(dockSource.includes('setOpen(false)') && dockSource.includes("t('dock.openSettingsFailed')"), 'a successful jump closes the popover and a failed one shows an inline error')
 check(styles.includes('.dshkmt-dock-panel-settings') && styles.includes('.dshkmt-dock-panel-actions'), 'the gear pill and header action group have dedicated styles')
-check(indexSource.includes("sectionId: 'dsh-kmt-balance'") && indexSource.includes('openBundle(\'dsh-kmt-balance\')'), 'the injected settings opener targets this plugin section with plugin-manager fallback')
+check(indexSource.includes("sectionId: 'dsh-kmt-connect'") && indexSource.includes('openBundle(\'dsh-kmt-connect\')'), 'the injected settings opener targets this plugin section with plugin-manager fallback')
 
 console.log(failures.length === 0
   ? '\nverify:today-settings — all checks passed'

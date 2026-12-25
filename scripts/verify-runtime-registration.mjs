@@ -111,7 +111,7 @@ const routes = runtimeProvider.routeSpecs({
 })
 
 const llm = fakeLlm()
-const dispose = await registerRuntimeRoutes(llm, credentials, routes, 'dsh-kmt-balance')
+const dispose = await registerRuntimeRoutes(llm, credentials, routes, 'dsh-kmt-connect')
 
 // --- image input is wired, not merely advertised ---------------------------
 //
@@ -125,7 +125,7 @@ check(typeof attachmentsConfig.resolveAttachments === 'function', 'the adapter i
 
 const store = { readImage: () => {}, imageHostPath: () => undefined }
 const wired = fakeLlm()
-await registerRuntimeRoutes(wired, credentials, routes, 'dsh-kmt-balance', () => store)
+await registerRuntimeRoutes(wired, credentials, routes, 'dsh-kmt-connect', () => store)
 check(
   wired.calls.adapters[0].adapter.config.resolveAttachments() === store,
   'the port hands pi-ai the Host store it was given — this is what stops the image refusal',
@@ -134,7 +134,7 @@ check(
 // A Host without the service must degrade to "images unsupported", never to a
 // broken plugin: the port answers undefined and text turns keep working.
 const bare = fakeLlm()
-await registerRuntimeRoutes(bare, credentials, routes, 'dsh-kmt-balance')
+await registerRuntimeRoutes(bare, credentials, routes, 'dsh-kmt-connect')
 check(
   bare.calls.adapters[0].adapter.config.resolveAttachments() === undefined,
   'no store yields undefined, which pi-ai reports as unsupported content',
@@ -166,7 +166,7 @@ check(
   'declared:false keeps the 自定义 tag off the row',
 )
 check(
-  entries.every((entry) => entry.settingsNs === 'dsh-kmt-balance'),
+  entries.every((entry) => entry.settingsNs === 'dsh-kmt-connect'),
   'every entry names the namespace the shell serves this plugin under',
 )
 check(
@@ -199,7 +199,7 @@ const notYet = {
     throw new Error('credentials service is not available yet')
   },
 }
-const lateDispose = await registerRuntimeRoutes(lateLlm, notYet, routes, 'dsh-kmt-balance')
+const lateDispose = await registerRuntimeRoutes(lateLlm, notYet, routes, 'dsh-kmt-connect')
 check(
   lateLlm.calls.adapters.length === 1 && lateLlm.calls.directories.length === 1,
   'routes register even when the credentials service is not ready yet',
@@ -224,7 +224,7 @@ check(llm.calls.disposed === 2, 'disposing releases both the adapter and the dir
 
 // --- nothing to register ---------------------------------------------------
 const empty = fakeLlm()
-const noop = await registerRuntimeRoutes(empty, credentials, [], 'dsh-kmt-balance')
+const noop = await registerRuntimeRoutes(empty, credentials, [], 'dsh-kmt-connect')
 check(empty.calls.adapters.length === 0, 'no routes registers nothing at all')
 check(empty.calls.directories.length === 0, 'no routes declares no directory entry')
 check(typeof noop === 'function', 'the empty case still returns a callable disposer')
@@ -258,12 +258,12 @@ function strictLlm() {
 }
 
 const strict = strictLlm()
-const strictFirst = await registerRuntimeRoutes(strict, credentials, routes, 'dsh-kmt-balance')
+const strictFirst = await registerRuntimeRoutes(strict, credentials, routes, 'dsh-kmt-connect')
 strictFirst()
 let strictThrew = null
 let strictSecond
 try {
-  strictSecond = await registerRuntimeRoutes(strict, credentials, routes, 'dsh-kmt-balance')
+  strictSecond = await registerRuntimeRoutes(strict, credentials, routes, 'dsh-kmt-connect')
 } catch (error) {
   strictThrew = String(error.message)
 }
@@ -272,9 +272,9 @@ check(strict.calls.duplicates === 0, 'no duplicate registration was ever attempt
 strictSecond?.()
 
 const rebindLlm = fakeLlm()
-const rebindFirst = await registerRuntimeRoutes(rebindLlm, credentials, routes, 'dsh-kmt-balance')
+const rebindFirst = await registerRuntimeRoutes(rebindLlm, credentials, routes, 'dsh-kmt-connect')
 const fewer = runtimeProvider.routeSpecs({ KUAIMITU_API_KEY: ['gpt-6-astra'] })
-const second = await registerRuntimeRoutes(rebindLlm, credentials, fewer, 'dsh-kmt-balance')
+const second = await registerRuntimeRoutes(rebindLlm, credentials, fewer, 'dsh-kmt-connect')
 rebindFirst()
 check(rebindLlm.calls.adapters.length === 2, 'a rebind registers a second adapter')
 check(

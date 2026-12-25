@@ -10,7 +10,7 @@
  * quickly, so the balance appears by itself the moment the Host persists the
  * recovered session — no second click required.
  *
- * @module dsh-kmt-balance/shared/entry-view
+ * @module dsh-kmt-connect/shared/entry-view
  */
 
 import type { BalanceOutcome, BalanceSnapshot } from './balance-rpc'

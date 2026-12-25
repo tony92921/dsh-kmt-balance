@@ -2,7 +2,7 @@
  * Browser-side cache of auxiliary model-call usage observed by the Host
  * (`session-title` etc.). Chat cost pills combine these with TurnTokenUsage.
  *
- * @module dsh-kmt-balance/client/aux-usage-cache
+ * @module dsh-kmt-connect/client/aux-usage-cache
  */
 
 import type { AuxiliaryUsageRecord, BalanceRemote } from '../shared/balance-rpc'

@@ -17,7 +17,7 @@
  *
  * Usage: `node scripts/smoke-session.mjs [token-file]`
  *
- * @module dsh-kmt-balance/scripts/smoke-session
+ * @module dsh-kmt-connect/scripts/smoke-session
  */
 
 import { existsSync } from 'node:fs'

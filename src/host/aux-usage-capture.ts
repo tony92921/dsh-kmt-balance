@@ -2,7 +2,7 @@
  * Wrap one auxiliary model stream and report its final provider usage without
  * changing any chunk, finish reason, error, or cancellation behaviour.
  *
- * @module dsh-kmt-balance/host/aux-usage-capture
+ * @module dsh-kmt-connect/host/aux-usage-capture
  */
 
 import type { AuxiliaryTokenUsage } from '../shared/balance-rpc'

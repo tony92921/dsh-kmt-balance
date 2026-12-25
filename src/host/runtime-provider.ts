@@ -25,7 +25,7 @@
  * modalities or thinking behaviour. Those are declared here — the same facts the
  * previous provider templates carried; only the delivery changed.
  *
- * @module dsh-kmt-balance/host/runtime-provider
+ * @module dsh-kmt-connect/host/runtime-provider
  */
 
 import type { ModelCapabilityView } from '../shared/balance-rpc'

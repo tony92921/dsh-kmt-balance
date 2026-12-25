@@ -34,7 +34,7 @@
  * expired one fails its own `fetchSelf` with 401 and takes the normal quiet-auth
  * path. Either way the refresh endpoint is not hammered.
  *
- * @module dsh-kmt-balance/host/token-refresh
+ * @module dsh-kmt-connect/host/token-refresh
  */
 
 import type { TokenFile } from './token-file'

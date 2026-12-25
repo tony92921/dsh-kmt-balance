@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-const prof = join(process.env.USERPROFILE, '.dsh', 'profiles', 'desktop', 'node_modules', 'dsh-kmt-balance')
+const prof = join(process.env.USERPROFILE, '.dsh', 'profiles', 'desktop', 'node_modules', 'dsh-kmt-connect')
 const client = join(prof, 'lib', 'client.js')
 const index = join(prof, 'lib', 'index.js')
 

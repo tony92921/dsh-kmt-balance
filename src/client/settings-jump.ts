@@ -6,7 +6,7 @@
  * On shells without that seat, fall back to opening the settings dialog and
  * clicking this plugin's labelled nav row.
  *
- * @module dsh-kmt-balance/client/settings-jump
+ * @module dsh-kmt-connect/client/settings-jump
  */
 
 const SETTINGS_PANEL_SELECTOR = '[data-shortcut-modal="settings"]'
@@ -95,7 +95,7 @@ function findSectionRow(scope: ParentNode, label: string): HTMLButtonElement | u
  * @returns whether a route was attempted; false after the fallback ran.
  */
 export function openSettingsSection(options: SettingsJumpOptions): boolean {
-  const sectionId = options.sectionId ?? 'dsh-kmt-balance'
+  const sectionId = options.sectionId ?? 'dsh-kmt-connect'
   if (openThroughStoreSeat(options, sectionId)) return true
   const schedule = options.schedule ?? defaultSchedule
   const doc = options.doc ?? (typeof document === 'undefined' ? undefined : document)

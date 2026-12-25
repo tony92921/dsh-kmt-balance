@@ -151,7 +151,7 @@ const ctx = {
 }
 const serviceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kmt-subagent-host-'))
 const balanceMod = load('src/host/balance-service.ts', {
-  '../shared/balance-rpc': { BALANCE_NAMESPACE: 'dshKmtBalance', BALANCE_SERVICE: 'dshKmtBalance' },
+  '../shared/balance-rpc': { BALANCE_NAMESPACE: 'dshKmtConnect', BALANCE_SERVICE: 'dshKmtConnect' },
   '@deepseek-ai/dsh-typert-protocol': { TypertRemoteService: class { constructor(c) { this.ctx = c } } },
   '@deepseek-ai/dsh-typert-registry': {},
   './token-file': { loadToken: () => ({}), resolveTokenFile: () => path.join(serviceDir, 'kmt-token.json'), saveToken: () => {} },

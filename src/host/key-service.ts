@@ -33,7 +33,7 @@
  * `model_limits`, verified live) through the documented
  * `registerModelDiscovery` / `registerAdapter` seams.
  *
- * @module dsh-kmt-balance/host/key-service
+ * @module dsh-kmt-connect/host/key-service
  */
 
 import { loadToken, resolveTokenFile, saveToken, type TokenFile } from './token-file'

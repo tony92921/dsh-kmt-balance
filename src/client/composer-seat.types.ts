@@ -20,7 +20,7 @@
  * real typings for these packages, delete this file and the imports in
  * `client/index.ts` will resolve against them instead.
  *
- * @module dsh-kmt-balance/client/composer-seat.types
+ * @module dsh-kmt-connect/client/composer-seat.types
  */
 
 import type { ReactNode } from 'react'

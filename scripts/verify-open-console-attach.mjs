@@ -14,7 +14,7 @@
  *
  * Usage: `node scripts/verify-open-console-attach.mjs`
  *
- * @module dsh-kmt-balance/scripts/verify-open-console-attach
+ * @module dsh-kmt-connect/scripts/verify-open-console-attach
  */
 
 import http from 'node:http'

@@ -12,7 +12,7 @@
  *
  * Usage: `node scripts/verify-entry-view.mjs`
  *
- * @module dsh-kmt-balance/scripts/verify-entry-view
+ * @module dsh-kmt-connect/scripts/verify-entry-view
  */
 
 // Loaded from SOURCE, not `lib/index.js`: the bundle holds static imports of

@@ -25,7 +25,7 @@
  * adapter reads them with `.get()` and tolerates an empty map, which is exactly
  * the behaviour wanted here.
  *
- * @module dsh-kmt-balance/host/runtime-profile
+ * @module dsh-kmt-connect/host/runtime-profile
  */
 
 import type { RuntimeRouteSpec } from './runtime-provider'

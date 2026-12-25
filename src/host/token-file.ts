@@ -4,7 +4,7 @@
  * dashboard session: the refresh cookie and access token live here and never
  * enter the browser process.
  *
- * @module dsh-kmt-balance/host/token-file
+ * @module dsh-kmt-connect/host/token-file
  */
 
 import fs from 'node:fs'

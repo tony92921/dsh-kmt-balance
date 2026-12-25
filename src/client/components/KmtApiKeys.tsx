@@ -15,16 +15,16 @@
  * literal characters) and moves the real value into the credentials store on its
  * own side. There is nothing here to leak, so there is nothing here to hide.
  *
- * @module dsh-kmt-balance/client/components/KmtApiKeys
+ * @module dsh-kmt-connect/client/components/KmtApiKeys
  */
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { ApiKeyView, BalanceRemote, ModelCapabilityView, ModelPriceView } from '../../shared/balance-rpc'
-import type { DshKmtBalanceLocaleKey } from '../locales'
+import type { DshKmtConnectLocaleKey } from '../locales'
 import { publishModelPrices } from '../model-price-cache'
 
 /** The typed translator this plugin's namespace provides. */
-type Translate = (key: DshKmtBalanceLocaleKey, vars?: Record<string, unknown>) => string
+type Translate = (key: DshKmtConnectLocaleKey, vars?: Record<string, unknown>) => string
 
 /** One tab of the panel. */
 type Tab = 'keys' | 'models'

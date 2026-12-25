@@ -51,9 +51,9 @@ const handWrittenStrict = (parse) => ({
 // --- experiment 1: does the mount validator accept it? -----------------------
 console.log('=== experiment 1: mount validator ===')
 const descriptor = {
-  id: 'dshKmtBalance.setKeyEnabled',
-  service: 'dshKmtBalance',
-  namespace: 'dshKmtBalance',
+  id: 'dshKmtConnect.setKeyEnabled',
+  service: 'dshKmtConnect',
+  namespace: 'dshKmtConnect',
   method: 'setKeyEnabled',
   invocation: { kind: 'direct' },
   parameters: [{ name: 'id', wire: 'id', source: 'json', codec: handWrittenStrict((v) => v) }],

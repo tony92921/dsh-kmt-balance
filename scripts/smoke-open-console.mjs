@@ -11,7 +11,7 @@
  *
  *   node scripts/smoke-open-console.mjs
  *
- * @module dsh-kmt-balance/scripts/smoke-open-console
+ * @module dsh-kmt-connect/scripts/smoke-open-console
  */
 
 // Loaded from SOURCE: the bundle holds static imports of the pi-ai packages

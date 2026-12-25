@@ -23,7 +23,7 @@
  * Using that instead of a literal list means a model added on the station shows
  * up in the picker without a plugin release.
  *
- * @module dsh-kmt-balance/host/model-catalog
+ * @module dsh-kmt-connect/host/model-catalog
  */
 
 import type { ApiKeyView } from '../shared/balance-rpc'

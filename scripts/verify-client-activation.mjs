@@ -1,9 +1,9 @@
 /**
- * Activation-level regression test for the client half of `dsh-kmt-balance`.
+ * Activation-level regression test for the client half of `dsh-kmt-connect`.
  *
  * Why this exists: a client entry whose `apply()` throws takes the whole DSH web
  * boot down — the desktop shell reports
- * `web boot: 1 entry did not activate / dsh-kmt-balance: failed` and refuses to
+ * `web boot: 1 entry did not activate / dsh-kmt-connect: failed` and refuses to
  * start until the plugin is disabled. The observed cause was the Client Remote
  * mount rejecting a declaration: every parameter codec must be a *generated*
  * strict codec (`requireStrictInputs` in `@deepseek-ai/dsh-api-gateway`), and a
@@ -17,7 +17,7 @@
  *
  * Usage: `node scripts/verify-client-activation.mjs`
  *
- * @module dsh-kmt-balance/scripts/verify-client-activation
+ * @module dsh-kmt-connect/scripts/verify-client-activation
  */
 
 import fs from 'node:fs'
@@ -43,7 +43,7 @@ let entry
 const windowStub = { __ModuleLoader__: { load: (value) => { entry = value } } }
 new Function('window', fs.readFileSync(path.join(root, 'lib/client.js'), 'utf8'))(windowStub)
 if (entry === undefined || typeof entry.factory !== 'function') throw new Error('client bundle registered no factory')
-if (entry.id !== 'dsh-kmt-balance') throw new Error(`unexpected loader id ${String(entry.id)}`)
+if (entry.id !== 'dsh-kmt-connect') throw new Error(`unexpected loader id ${String(entry.id)}`)
 
 // The primitives package is a browser bundle; only render-time values are read
 // from it, so a stub keeps this harness DOM-free.
@@ -150,9 +150,9 @@ function validateContribution(contribution) {
 console.log('validator self-test')
 try {
   validateContribution({
-    package: 'dsh-kmt-balance',
+    package: 'dsh-kmt-connect',
     descriptors: [{
-      id: 'x', service: 'x', namespace: 'dshKmtBalance', method: 'getBalance',
+      id: 'x', service: 'x', namespace: 'dshKmtConnect', method: 'getBalance',
       invocation: { kind: 'direct' },
       parameters: [{ name: 'options', wire: 'options', source: 'json', codec: { mode: 'src-json' } }],
       result: { mode: 'src-json' },
@@ -198,7 +198,7 @@ const ctx = {
   remote: {
     $mount: async (contribution) => { validateContribution(contribution); calls.mounted = contribution; return async () => {} },
   },
-  get: (key) => (key === 'remote.dshKmtBalance' ? face : undefined),
+  get: (key) => (key === 'remote.dshKmtConnect' ? face : undefined),
 }
 
 console.log('client activation')
@@ -248,7 +248,7 @@ check(
   'no longer registers into the Plugin Manager (row)',
 )
 check(!registrations.some((call) => call.options?.name === 'sidebar.footer.action'), 'does not register a sidebar widget')
-check(registration?.options?.id === 'dsh-kmt-balance', 'the section id is the plugin name')
+check(registration?.options?.id === 'dsh-kmt-connect', 'the section id is the plugin name')
 check(registration?.options?.order === 20, `section order: ${String(registration?.options?.order)}`)
 check(typeof registration?.options?.label === 'function', 'the nav label is a thunk so it follows the locale')
 check(registration?.options?.label?.() === '快米兔', 'the nav label names the account')
@@ -259,7 +259,7 @@ check(typeof registration?.component === 'function', 'settings component is a fu
 // during activation and takes the whole web boot down, so it is asserted here.
 const dock = registrations.find((call) => call.options?.name === 'conversation.composer.dock')
 check(dock !== undefined, 'registers into conversation.composer.dock')
-check(dock?.options?.id === 'dsh-kmt-balance-composer', `dock id: ${String(dock?.options?.id)}`)
+check(dock?.options?.id === 'dsh-kmt-connect-composer', `dock id: ${String(dock?.options?.id)}`)
 check(dock?.options?.order === 20, `dock order: ${String(dock?.options?.order)}`)
 check(typeof dock?.component === 'function', 'dock component is a function')
 check(
@@ -273,7 +273,7 @@ check(dockFace?.openSettings() === false, 'the settings opener returns false wit
 // The completed assistant action row contributes the per-turn Kuaimitu cost.
 const turnCost = registrations.find((call) => call.options?.name === 'conversation.chat.assistant-actions')
 check(turnCost !== undefined, 'registers into conversation.chat.assistant-actions')
-check(turnCost?.options?.id === 'dsh-kmt-balance-turn-cost', `turn-cost id: ${String(turnCost?.options?.id)}`)
+check(turnCost?.options?.id === 'dsh-kmt-connect-turn-cost', `turn-cost id: ${String(turnCost?.options?.id)}`)
 check(turnCost?.options?.order === 15, `turn-cost order: ${String(turnCost?.options?.order)}`)
 check(typeof turnCost?.component === 'function', 'turn-cost component is a function')
 check(
@@ -282,7 +282,7 @@ check(
   'turn-cost injects the per-message spend hook',
 )
 check(registrations.length === 3, `registers ${registrations.length} slots (settings section + composer dock + assistant actions)`)
-check(calls.locales.length === 1 && calls.locales[0].ns === 'dshKmtBalance', 'registers the dshKmtBalance dictionary')
+check(calls.locales.length === 1 && calls.locales[0].ns === 'dshKmtConnect', 'registers the dshKmtConnect dictionary')
 
 // The waiting-mode copy must ship in every dictionary: `reduceEntry` emits the
 // keys `state.recovering` / `state.recoveringTimeout` and the card renders them
@@ -304,7 +304,7 @@ check(styleTags.length === 1, 'installs exactly one stylesheet')
   // The harness stubs `createElement` with a `dataset` bag, matching how the
   // injector writes the attributes (`tag.dataset.plugin = …`).
   const data = styleTags[0]?.dataset ?? {}
-  check(data.plugin === 'dsh-kmt-balance', 'stylesheet carries data-plugin')
+  check(data.plugin === 'dsh-kmt-connect', 'stylesheet carries data-plugin')
   check(typeof data.path === 'string' && data.path !== '', 'stylesheet carries data-path')
   check(data.pluginCss === undefined, 'stylesheet does not carry the retired data-plugin-css attribute')
 }

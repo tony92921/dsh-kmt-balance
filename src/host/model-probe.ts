@@ -14,7 +14,7 @@
  * own `off` already means "send no reasoning_effort", preserving the model's
  * default behaviour.
  *
- * @module dsh-kmt-balance/host/model-probe
+ * @module dsh-kmt-connect/host/model-probe
  */
 
 import type { ModelCapabilityView } from '../shared/balance-rpc'

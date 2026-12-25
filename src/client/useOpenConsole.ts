@@ -5,7 +5,7 @@
  * error card, so the failure is swallowed and the refresh button stays the
  * retry path — the same policy the sidebar card always had.
  *
- * @module dsh-kmt-balance/client/useOpenConsole
+ * @module dsh-kmt-connect/client/useOpenConsole
  */
 
 import { useCallback } from 'react'

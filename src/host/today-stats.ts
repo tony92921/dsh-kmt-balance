@@ -6,7 +6,7 @@
  * best-effort: an upstream outage returns `undefined` for that field instead
  * of blocking the account snapshot.
  *
- * @module dsh-kmt-balance/host/today-stats
+ * @module dsh-kmt-connect/host/today-stats
  */
 
 const API_BASE = 'https://api.52pay.com'

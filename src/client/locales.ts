@@ -1,16 +1,16 @@
 /**
  * Locale wiring for the plugin's single namespace.
  *
- * The English object is the key authority: `DshKmtBalanceLocaleKey` is derived
+ * The English object is the key authority: `DshKmtConnectLocaleKey` is derived
  * from it, the Chinese dictionary is typed as a complete `Record` of those
  * keys, and the `LocaleNamespaceMap` augmentation makes the framework-injected
  * `t` seat reject an unknown key at compile time.
  *
- * @module dsh-kmt-balance/client/locales
+ * @module dsh-kmt-connect/client/locales
  */
 
 /** Namespace this plugin owns. */
-export const NS = 'dshKmtBalance'
+export const NS = 'dshKmtConnect'
 
 export const en = {
   'entry.label': 'Kuaimitu balance',
@@ -97,9 +97,9 @@ export const en = {
   'chart.tooltip': '{date} · ¥{cny} · {tokens} tokens · {requests} requests',
 }
 
-export type DshKmtBalanceLocaleKey = keyof typeof en
+export type DshKmtConnectLocaleKey = keyof typeof en
 
-export const zh: Record<DshKmtBalanceLocaleKey, string> = {
+export const zh: Record<DshKmtConnectLocaleKey, string> = {
   'entry.label': '快米兔余额',
   'entry.ariaLabel': '快米兔余额（点击刷新）',
   'entry.openConsole': '打开快米兔工作台',
@@ -192,8 +192,8 @@ export const zh: Record<DshKmtBalanceLocaleKey, string> = {
 // reads as two separate interfaces even though it is not.
 declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
-    /** Balance copy owned by dsh-kmt-balance. */
-    dshKmtBalance: DshKmtBalanceLocaleKey
+    /** Balance copy owned by dsh-kmt-connect. */
+    dshKmtConnect: DshKmtConnectLocaleKey
   }
 }
 

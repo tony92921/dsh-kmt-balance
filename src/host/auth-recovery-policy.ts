@@ -7,7 +7,7 @@
  * otherwise the sign-out button becomes a dead end and the only way back in is
  * deleting the plugin.
  *
- * @module dsh-kmt-balance/host/auth-recovery-policy
+ * @module dsh-kmt-connect/host/auth-recovery-policy
  */
 
 /** What a dead session should do next. */

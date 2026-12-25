@@ -8,7 +8,7 @@
  * never `eval` or `Function`, because the expression comes from a remote
  * pricing catalog.
  *
- * @module dsh-kmt-balance/shared/turn-cost
+ * @module dsh-kmt-connect/shared/turn-cost
  */
 
 import type { ModelPriceTier, ModelPriceView } from './balance-rpc'

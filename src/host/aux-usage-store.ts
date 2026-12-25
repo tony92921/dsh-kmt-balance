@@ -5,7 +5,7 @@
  * part of `TurnTokenUsage`. This store remembers them so the browser can fold
  * them into the causing turn's estimated cost.
  *
- * @module dsh-kmt-balance/host/aux-usage-store
+ * @module dsh-kmt-connect/host/aux-usage-store
  */
 
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'

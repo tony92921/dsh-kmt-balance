@@ -18,7 +18,7 @@ if (!tarball || !existsSync(tarball)) {
   process.exit(2)
 }
 
-const profile = join(process.env.USERPROFILE, '.dsh', 'profiles', 'desktop', 'node_modules', 'dsh-kmt-balance')
+const profile = join(process.env.USERPROFILE, '.dsh', 'profiles', 'desktop', 'node_modules', 'dsh-kmt-connect')
 const stage = mkdtempSync(join(tmpdir(), 'kmt-install-'))
 
 /** Extract with an explicit -C so no path is ever read as a remote host. */

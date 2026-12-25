@@ -8,18 +8,18 @@
  * same `useBalanceCard` loop, and the layout is decided here rather than in each
  * host.
  *
- * @module dsh-kmt-balance/client/components/KmtAccountDetail
+ * @module dsh-kmt-connect/client/components/KmtAccountDetail
  */
 
 import type { ReactNode } from 'react'
 import type { BalanceSnapshot } from '../../shared/balance-rpc'
 import type { EntryView } from '../../shared/entry-view'
-import type { DshKmtBalanceLocaleKey } from '../locales'
+import type { DshKmtConnectLocaleKey } from '../locales'
 import type { DailyUsageState } from '../useDailyUsage'
 import { KmtUsageChart } from './KmtUsageChart'
 
 /** The typed translator this plugin's namespace provides. */
-type Translate = (key: DshKmtBalanceLocaleKey, vars?: Record<string, unknown>) => string
+type Translate = (key: DshKmtConnectLocaleKey, vars?: Record<string, unknown>) => string
 
 /**
  * Render the usage rows.
@@ -38,12 +38,12 @@ export function KmtAccountDetail({ view, snapshot, fmt, t, dailyUsage }: {
   dailyUsage?: DailyUsageState
 }): ReactNode {
   if (snapshot === undefined) {
-    const key: DshKmtBalanceLocaleKey = view.phase === 'loading'
+    const key: DshKmtConnectLocaleKey = view.phase === 'loading'
       ? 'state.loading'
       : (view.note === 'state.recovering' ? 'state.recovering' : 'state.error')
     return <p className="dshkmt-settings-note" role="status">{t(key)}</p>
   }
-  const rows: { key: DshKmtBalanceLocaleKey; value: string; strong?: boolean }[] = [
+  const rows: { key: DshKmtConnectLocaleKey; value: string; strong?: boolean }[] = [
     { key: 'detail.balance', value: fmt(snapshot.balanceCny), strong: true },
     { key: 'detail.used', value: fmt(snapshot.usedCny) },
     { key: 'detail.today', value: fmt(snapshot.todayUsedCny) },

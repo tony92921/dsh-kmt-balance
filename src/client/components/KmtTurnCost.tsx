@@ -6,7 +6,7 @@
  * Kuaimitu price catalog and renders `快米兔 · 本轮消耗 ¥x` beside the native
  * copy/branch/usage actions. Estimation details are available as a tooltip.
  *
- * @module dsh-kmt-balance/client/components/KmtTurnCost
+ * @module dsh-kmt-connect/client/components/KmtTurnCost
  */
 
 import { useEffect, type ReactNode } from 'react'

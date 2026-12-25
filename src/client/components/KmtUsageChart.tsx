@@ -6,14 +6,14 @@
  * pure inline SVG keeps the plugin free of charting dependencies and works in
  * both the narrow composer popover and the wider settings page.
  *
- * @module dsh-kmt-balance/client/components/KmtUsageChart
+ * @module dsh-kmt-connect/client/components/KmtUsageChart
  */
 
 import { useState, type ReactNode } from 'react'
 import type { DailyUsagePoint } from '../../shared/balance-rpc'
-import type { DshKmtBalanceLocaleKey } from '../locales'
+import type { DshKmtConnectLocaleKey } from '../locales'
 
-type Translate = (key: DshKmtBalanceLocaleKey, vars?: Record<string, unknown>) => string
+type Translate = (key: DshKmtConnectLocaleKey, vars?: Record<string, unknown>) => string
 
 const W = 280
 const H = 112

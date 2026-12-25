@@ -28,7 +28,7 @@
  * profile and the station keys that serve them, matched by the model sets the
  * station reports (`model_limits`) rather than by name alone.
  *
- * @module dsh-kmt-balance/host/key-routes
+ * @module dsh-kmt-connect/host/key-routes
  */
 
 /** One route this plugin can fill, and how to recognise its key. */

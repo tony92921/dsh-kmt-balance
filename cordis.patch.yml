@@ -1,7 +1,7 @@
-# Bundle patch contributed by the dsh-kmt-balance package.
+# Bundle patch contributed by the dsh-kmt-connect package.
 #
 # One root row, keyed by the *bare package name*: the Loader row id and the
-# `name` are both `dsh-kmt-balance`, which is what lets the client module
+# `name` are both `dsh-kmt-connect`, which is what lets the client module
 # system attach this package's `./client` bundle to the row. Splitting the
 # package across several rows would keep the client half on whichever row
 # carries the bare name, so the basic stage contributes exactly one.
@@ -10,5 +10,5 @@
 # browser half (`lib/client.js`) mounts its descriptor and contributes the
 # composer balance readout and plugin account settings.
 - insert:
-    - id: dsh-kmt-balance
-      name: dsh-kmt-balance
+    - id: dsh-kmt-connect
+      name: dsh-kmt-connect

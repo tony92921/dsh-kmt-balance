@@ -15,7 +15,7 @@ async function main() {
     process.exitCode = 1;
   }
 
-  const plugin = 'C:/Users/liangzicong/.dsh/profiles/desktop/node_modules/dsh-kmt-balance/lib/index.js';
+  const plugin = 'C:/Users/liangzicong/.dsh/profiles/desktop/node_modules/dsh-kmt-connect/lib/index.js';
   try {
     const mod = await import(pathToFileURL(plugin).href);
     console.log('MODULE KEYS:', Object.keys(mod).join(', '));

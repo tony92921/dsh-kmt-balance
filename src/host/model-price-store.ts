@@ -1,7 +1,7 @@
 /**
  * Persisted model-price views (`kmt-model-prices.json`, beside the token file).
  *
- * @module dsh-kmt-balance/host/model-price-store
+ * @module dsh-kmt-connect/host/model-price-store
  */
 
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'

@@ -12,7 +12,7 @@
  * the same window (verified against the live account), so the chart agrees with
  * the "Used" figure in the account card.
  *
- * @module dsh-kmt-balance/host/daily-usage
+ * @module dsh-kmt-connect/host/daily-usage
  */
 
 import type { DailyUsagePoint, DailyUsageResult } from '../shared/balance-rpc'

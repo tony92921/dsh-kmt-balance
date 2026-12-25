@@ -4,11 +4,11 @@
  * plugin's own tree. Colors follow the shell's theme tokens where available,
  * otherwise currentColor / CSS variables.
  *
- * @module dsh-kmt-balance/client/styles
+ * @module dsh-kmt-connect/client/styles
  */
 
 /** Unique id stamped on the injected <style> element. */
-export const STYLE_TAG_ID = 'dsh-kmt-balance'
+export const STYLE_TAG_ID = 'dsh-kmt-connect'
 
 export const PLUGIN_STYLES = `
 .dshkmt-entry-action {

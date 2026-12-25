@@ -4,7 +4,7 @@
  * or tokens — and survives restarts so the model picker does not wait for a
  * new probe before exposing the last verified efforts/image support.
  *
- * @module dsh-kmt-balance/host/model-capability-store
+ * @module dsh-kmt-connect/host/model-capability-store
  */
 
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'

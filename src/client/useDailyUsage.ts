@@ -7,7 +7,7 @@
  * that actually displays the chart is active (`enabled`), keeping the 60-second
  * balance poll free of log paging.
  *
- * @module dsh-kmt-balance/client/useDailyUsage
+ * @module dsh-kmt-connect/client/useDailyUsage
  */
 
 import { useCallback, useEffect, useState } from 'react'

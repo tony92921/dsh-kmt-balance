@@ -1,5 +1,5 @@
 /**
- * Client half of `dsh-kmt-balance`: the plugin body the DSH web shell loads
+ * Client half of `dsh-kmt-connect`: the plugin body the DSH web shell loads
  * lazily from `lib/client.js`.
  *
  * It contributes a provider-gated composer readout and plugin account settings.
@@ -9,7 +9,7 @@
  * dictionaries, stylesheet and subscriptions are all released by `ctx.effect`,
  * so disabling the plugin leaves no residue.
  *
- * @module dsh-kmt-balance/client
+ * @module dsh-kmt-connect/client
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
@@ -43,23 +43,23 @@ export const inject = ['slots', 'locale', 'remote']
  */
 export async function apply(ctx: ClientContext): Promise<void> {
   // Register the Remote descriptor *and* bind it to the mount registry; the
-  // namespace becomes addressable as `remote.dshKmtBalance` on this fiber.
+  // namespace becomes addressable as `remote.dshKmtConnect` on this fiber.
   await ctx.remote.$mount(BALANCE_REMOTE)
   const remote = ctx.get(`remote.${BALANCE_NAMESPACE}`) as BalanceRemote | undefined
   initModelPriceCache(remote)
   initAuxiliaryUsageCache(remote)
   const openSettings = (): boolean => openSettingsSection({
-    sectionId: 'dsh-kmt-balance',
+    sectionId: 'dsh-kmt-connect',
     label: () => '快米兔',
     get: (name) => ctx.get(name),
     onGiveUp: () => {
       const navigation = ctx.get('pluginNavigation') as { openBundle?: (name: string) => void } | undefined
-      if (typeof navigation?.openBundle === 'function') navigation.openBundle('dsh-kmt-balance')
+      if (typeof navigation?.openBundle === 'function') navigation.openBundle('dsh-kmt-connect')
     },
   })
 
-  ctx.effect(() => ctx.locale.register(NS, DICTIONARIES), 'dsh-kmt-balance: dictionaries')
-  ctx.effect(() => installStyles(), 'dsh-kmt-balance: stylesheet')
+  ctx.effect(() => ctx.locale.register(NS, DICTIONARIES), 'dsh-kmt-connect: dictionaries')
+  ctx.effect(() => installStyles(), 'dsh-kmt-connect: stylesheet')
 
   // The settings page section.
   //
@@ -77,7 +77,7 @@ export async function apply(ctx: ClientContext): Promise<void> {
   // through this plugin's dictionary at render time and follows the locale.
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
-    id: 'dsh-kmt-balance',
+    id: 'dsh-kmt-connect',
     order: 20,
     locale: NS,
     label: () => '快米兔',
@@ -89,7 +89,7 @@ export async function apply(ctx: ClientContext): Promise<void> {
   // numbers stay leftmost and this reads as an addition.
   ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
     name: 'conversation.composer.dock',
-    id: 'dsh-kmt-balance-composer',
+    id: 'dsh-kmt-connect-composer',
     order: 20,
     locale: NS,
     inject: (): KmtComposerDockFace => ({ remote, openSettings }),
@@ -100,7 +100,7 @@ export async function apply(ctx: ClientContext): Promise<void> {
   // this plugin fiber and disappears with it.
   ctx.slots.inject('conversation.chat.assistant-actions', () => ctx.slots.register({
     name: 'conversation.chat.assistant-actions',
-    id: 'dsh-kmt-balance-turn-cost',
+    id: 'dsh-kmt-connect-turn-cost',
     order: 15,
     locale: NS,
     inject: (sessionId: string) => createTurnCostInjected(ctx, sessionId),

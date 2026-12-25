@@ -1,20 +1,20 @@
 /**
  * Handwritten public Typert boundary, shared by the Host and Client halves of
- * `dsh-kmt-balance`.
+ * `dsh-kmt-connect`.
  *
  * The Host owns the Kuaimitu session (refresh cookie + access token live only
  * in the local token file, never in the browser). The Client only ever sees
  * the computed snapshot.
  *
- * @module dsh-kmt-balance/shared/balance-rpc
+ * @module dsh-kmt-connect/shared/balance-rpc
  */
 
 import type { InvocationDescriptor, RemoteResult, TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
 
 /** Cordis service key owning the method. */
-export const BALANCE_SERVICE = 'dshKmtBalance'
+export const BALANCE_SERVICE = 'dshKmtConnect'
 /** Wire namespace for the Remote method. */
-export const BALANCE_NAMESPACE = 'dshKmtBalance'
+export const BALANCE_NAMESPACE = 'dshKmtConnect'
 
 /**
  * Computed balance snapshot, in the same display currency as the console:
@@ -271,7 +271,7 @@ export type BalanceOutcome =
 
 declare module '@deepseek-ai/dsh-typert-protocol' {
   interface TypertRemoteNamespaceMap {
-    dshKmtBalance: BalanceRemote
+    dshKmtConnect: BalanceRemote
   }
 }
 
@@ -285,7 +285,7 @@ declare module '@deepseek-ai/dsh-typert-protocol' {
  *     `create()` factory returning something with `parse()`.
  *
  * Missing the second is what produced `web boot: 1 entry did not activate /
- * dsh-kmt-balance: failed`: the bundle mounted, the Host refused the
+ * dsh-kmt-connect: failed`: the bundle mounted, the Host refused the
  * registration, and the entry aborted. The `typeSymbol` is a string brand, so a
  * codec written by hand can declare one; the gateway only compares it against a
  * provider for `lookup`/`context` parameters, which this plugin never declares.
@@ -351,7 +351,7 @@ function parseModelTicks(value: unknown): Record<string, string[]> {
  * codec has to satisfy, and the boot failure that taught us the second one.
  */
 export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
-  id: 'dsh-kmt-balance#getBalance.v1',
+  id: 'dsh-kmt-connect#getBalance.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'getBalance',
@@ -359,7 +359,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#refreshBalance.v1',
+  id: 'dsh-kmt-connect#refreshBalance.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'refreshBalance',
@@ -367,7 +367,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#openConsole.v1',
+  id: 'dsh-kmt-connect#openConsole.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'openConsole',
@@ -375,7 +375,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#logout.v1',
+  id: 'dsh-kmt-connect#logout.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'logout',
@@ -383,7 +383,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#listApiKeys.v1',
+  id: 'dsh-kmt-connect#listApiKeys.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'listApiKeys',
@@ -391,7 +391,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#getDailyUsage.v1',
+  id: 'dsh-kmt-connect#getDailyUsage.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'getDailyUsage',
@@ -399,7 +399,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#getModelPrices.v1',
+  id: 'dsh-kmt-connect#getModelPrices.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'getModelPrices',
@@ -407,7 +407,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#getAuxiliaryUsage.v1',
+  id: 'dsh-kmt-connect#getAuxiliaryUsage.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'getAuxiliaryUsage',
@@ -415,7 +415,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#selectApiKeys.v1',
+  id: 'dsh-kmt-connect#selectApiKeys.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'selectApiKeys',
@@ -424,11 +424,11 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
     name: 'ids',
     wire: 'ids',
     source: 'json',
-    codec: strictCodec('dsh-kmt-balance/ApiKeyIdList', parseKeyIds) as unknown as InvocationDescriptor['parameters'][number]['codec'],
+    codec: strictCodec('dsh-kmt-connect/ApiKeyIdList', parseKeyIds) as unknown as InvocationDescriptor['parameters'][number]['codec'],
   }],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#syncApiKeys.v1',
+  id: 'dsh-kmt-connect#syncApiKeys.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'syncApiKeys',
@@ -436,7 +436,7 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
   parameters: [],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#applyModelTicks.v1',
+  id: 'dsh-kmt-connect#applyModelTicks.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'applyModelTicks',
@@ -445,11 +445,11 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
     name: 'ticks',
     wire: 'ticks',
     source: 'json',
-    codec: strictCodec('dsh-kmt-balance/ModelTicks', parseModelTicks) as unknown as InvocationDescriptor['parameters'][number]['codec'],
+    codec: strictCodec('dsh-kmt-connect/ModelTicks', parseModelTicks) as unknown as InvocationDescriptor['parameters'][number]['codec'],
   }],
   result: { mode: 'src-json' },
 }, {
-  id: 'dsh-kmt-balance#probeModelCapabilities.v1',
+  id: 'dsh-kmt-connect#probeModelCapabilities.v1',
   service: BALANCE_SERVICE,
   namespace: BALANCE_NAMESPACE,
   method: 'probeModelCapabilities',
@@ -459,6 +459,6 @@ export const BALANCE_DESCRIPTORS: readonly InvocationDescriptor[] = [{
 }]
 
 export const BALANCE_REMOTE: TypertRemoteContribution = {
-  package: 'dsh-kmt-balance',
+  package: 'dsh-kmt-connect',
   descriptors: BALANCE_DESCRIPTORS,
 }

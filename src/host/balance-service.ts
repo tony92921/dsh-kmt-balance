@@ -16,7 +16,7 @@
  * second browser, and a short cooldown prevents endless re-popups after a
  * failed attempt.
  *
- * @module dsh-kmt-balance/host/balance-service
+ * @module dsh-kmt-connect/host/balance-service
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -246,9 +246,9 @@ function openWithSystemBrowser(url: string): boolean {
 }
 
 /**
- * Remote service implementing `dshKmtBalance.getBalance()`,
+ * Remote service implementing `dshKmtConnect.getBalance()`,
  * `refreshBalance()` and `logout()`. Registered under the Cordis key
- * `dshKmtBalance`; the Host Loader resolves it by that name.
+ * `dshKmtConnect`; the Host Loader resolves it by that name.
  */
 export class BalanceService extends TypertRemoteService {
   private readonly tokenFile: string
@@ -326,11 +326,11 @@ export class BalanceService extends TypertRemoteService {
           if (oldest !== undefined) this.subagentParents.delete(oldest)
         }
       }
-    }, { global: true }), 'dsh-kmt-balance: subagent parent map')
+    }, { global: true }), 'dsh-kmt-connect: subagent parent map')
     ctx.effect(() => ctx.on('llm/stream', (options, next) => {
       return this.interceptAuxiliaryStream(options, next)
-    }, { global: true }), 'dsh-kmt-balance: auxiliary usage')
-    ctx.effect(() => () => { this.lifetime.abort() }, 'dsh-kmt-balance: balance lifetime')
+    }, { global: true }), 'dsh-kmt-connect: auxiliary usage')
+    ctx.effect(() => () => { this.lifetime.abort() }, 'dsh-kmt-connect: balance lifetime')
     // Keep the session warm for as long as the plugin is loaded.
     //
     // Without this the session only ever renews while a plugin surface is on
@@ -343,7 +343,7 @@ export class BalanceService extends TypertRemoteService {
       const timer = setInterval(() => { void this.keepAlive() }, KEEP_ALIVE_TICK_MS)
       timer.unref?.()
       return () => { clearInterval(timer) }
-    }, 'dsh-kmt-balance: session keep-alive')
+    }, 'dsh-kmt-connect: session keep-alive')
     // One immediate attempt, so a session that lapsed while DSH was closed is
     // revived at start-up instead of greeting the user with "已过期" for a minute.
     // Its own guards keep it to a single exchange.

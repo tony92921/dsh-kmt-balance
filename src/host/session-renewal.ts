@@ -15,7 +15,7 @@
  * when the user explicitly asks. Never merely because a quiet read found the
  * token dead.
  *
- * @module dsh-kmt-balance/host/session-renewal
+ * @module dsh-kmt-connect/host/session-renewal
  */
 
 /** Why a renewal is or is not allowed. */

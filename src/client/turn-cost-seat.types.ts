@@ -3,7 +3,7 @@
  * this plugin reads. The packaged shell carries runtime JS for these packages
  * without declarations, so mirror just the slots and fields used here.
  *
- * @module dsh-kmt-balance/client/turn-cost-seat.types
+ * @module dsh-kmt-connect/client/turn-cost-seat.types
  */
 
 import type { ReactNode } from 'react'
@@ -71,7 +71,7 @@ export interface KmtTurnCostInjected {
 /** Props composed by the assistant-actions slot renderer. */
 export type KmtTurnCostProps =
   PropsRuntime<'conversation.chat.assistant-actions'>
-  & PropsLocale<'dshKmtBalance'>
+  & PropsLocale<'dshKmtConnect'>
   & InjectFace<KmtTurnCostInjected>
 
 /** Owner marker for React's unused-children convention. */

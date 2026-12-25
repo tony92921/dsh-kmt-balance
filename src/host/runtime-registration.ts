@@ -30,7 +30,7 @@
  * decide whether its memoized snapshot is stale. A fresh Map per call would
  * rebuild the model collection on every request.
  *
- * @module dsh-kmt-balance/host/runtime-registration
+ * @module dsh-kmt-connect/host/runtime-registration
  */
 
 import { PiAiAdapter } from '@deepseek-ai/dsh-llm-pi-ai'
@@ -109,7 +109,7 @@ const INERT_AUTH = {
       return []
     },
     async modify(): Promise<never> {
-      throw new Error('dsh-kmt-balance: the kuaimitu routes have no pi-ai credential lifecycle')
+      throw new Error('dsh-kmt-connect: the kuaimitu routes have no pi-ai credential lifecycle')
     },
     async delete() {},
   },

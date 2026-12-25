@@ -6,7 +6,7 @@
  * `KmtAccountDetail` component. One page, one popover, one source of truth: a
  * user who opens either can compare them and never find a discrepancy.
  *
- * @module dsh-kmt-balance/client/components/KmtSettings
+ * @module dsh-kmt-connect/client/components/KmtSettings
  */
 
 import type { ReactNode } from 'react'
@@ -18,7 +18,7 @@ import { useDailyUsage } from '../useDailyUsage'
 import { useOpenConsole } from '../useOpenConsole'
 import { KmtAccountDetail } from './KmtAccountDetail'
 import { KmtApiKeys } from './KmtApiKeys'
-import type { DshKmtBalanceLocaleKey } from '../locales'
+import type { DshKmtConnectLocaleKey } from '../locales'
 
 /** Business face injected into the configuration registration. */
 export interface KmtSettingsFace { remote: BalanceRemote | undefined }
@@ -26,7 +26,7 @@ export interface KmtSettingsFace { remote: BalanceRemote | undefined }
 /** Props assembled by the `plugins.bundle.config` / `plugins.row.config` renderer. */
 export type KmtSettingsProps =
   PropsRuntime<'plugins.bundle.config'>
-  & PropsLocale<'dshKmtBalance'>
+  & PropsLocale<'dshKmtConnect'>
   & InjectFace<KmtSettingsFace>
 
 /**
@@ -45,14 +45,14 @@ export function KmtSettings({ t, remote, view: pageView }: KmtSettingsProps): Re
  * @param props - the translator and the injected remote.
  * @returns the account card and the key panel.
  */
-function KmtAccountSettings({ t, remote }: PropsLocale<'dshKmtBalance'> & KmtSettingsFace): ReactNode {
+function KmtAccountSettings({ t, remote }: PropsLocale<'dshKmtConnect'> & KmtSettingsFace): ReactNode {
   const { view, snapshot, busy, signingOut, fmt, refresh, refreshQuietly, signOut } = useBalanceCard(remote)
   const dailyUsage = useDailyUsage(remote, true)
   const openConsole = useOpenConsole(remote)
   const waiting = view.awaitingSince !== undefined
   // Five states, in the order a reader needs them: actively waiting for a
   // browser login beats "signed in", which beats "still checking".
-  const status: DshKmtBalanceLocaleKey = waiting
+  const status: DshKmtConnectLocaleKey = waiting
     ? 'settings.waiting'
     : view.sessionValid
       ? 'settings.signedIn'
@@ -64,7 +64,7 @@ function KmtAccountSettings({ t, remote }: PropsLocale<'dshKmtBalance'> & KmtSet
   const note = view.note === undefined
     ? undefined
     : (ENTRY_NOTE_KEYS as readonly string[]).includes(view.note)
-      ? t(view.note as DshKmtBalanceLocaleKey)
+      ? t(view.note as DshKmtConnectLocaleKey)
       : view.note
 
   return (

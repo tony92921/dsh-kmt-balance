@@ -14,7 +14,7 @@
  * session is recovered; on a plain timeout it is left open, so a login that
  * needs an SMS code is never interrupted by the window disappearing.
  *
- * @module dsh-kmt-balance/host/login-recovery
+ * @module dsh-kmt-connect/host/login-recovery
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'

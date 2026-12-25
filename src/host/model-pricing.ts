@@ -9,7 +9,7 @@
  * price that the console shows. Actual settled charges still come from the
  * per-request log `quota`.
  *
- * @module dsh-kmt-balance/host/model-pricing
+ * @module dsh-kmt-connect/host/model-pricing
  */
 
 import type { ModelPriceTier, ModelPriceView } from '../shared/balance-rpc'

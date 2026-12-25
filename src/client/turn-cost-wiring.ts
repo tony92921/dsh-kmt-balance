@@ -5,7 +5,7 @@
  * `TurnTokenUsage` and closing message id. The keyed hook resolves those facts
  * per message id so each rendered reply only observes its own Turn.
  *
- * @module dsh-kmt-balance/client/turn-cost-wiring
+ * @module dsh-kmt-connect/client/turn-cost-wiring
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'

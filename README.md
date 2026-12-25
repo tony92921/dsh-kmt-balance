@@ -1,11 +1,11 @@
-# dsh-kmt-balance
+# dsh-kmt-connect
 
 DSH 快米兔余额插件：输入框下方余额条 + 插件详情页账户管理。
 
 ## 界面
 
 - **输入框下方**：仅在当前会话选择 `kuaimitu` / `kuaimitu-qianwen` 时显示余额；点击可查看剩余、累计已用、今日已用、请求次数及更新时间。刷新只做静默查询，不自动弹登录窗口。
-- **插件 → dsh-kmt-balance → 配置页**：账户状态卡片显示检查中、已登录、未登录、等待浏览器登录或暂时无法确认。提供「登录 / 重新检查」「打开快米兔工作台」「退出登录」。未登录时退出按钮禁用。
+- **插件 → dsh-kmt-connect → 配置页**：账户状态卡片显示检查中、已登录、未登录、等待浏览器登录或暂时无法确认。提供「登录 / 重新检查」「打开快米兔工作台」「退出登录」。未登录时退出按钮禁用。
 - 左侧栏不再注册部件，也不再更改侧栏布局。
 - 设置页登录/退出后，会同步更新同一页面已挂载的余额条；退出前发起的旧查询不会恢复旧余额。
 - 有效查询后每 60 秒静默刷新；登录恢复期间每 2.5 秒检查，最长 5 分钟。
@@ -15,8 +15,8 @@ DSH 快米兔余额插件：输入框下方余额条 + 插件详情页账户管�
 
 设置页采用与 Workbuddy 相同的插件管理器配置槽位：
 
-- `plugins.bundle.config`：key 为 `dsh-kmt-balance`。
-- `plugins.row.config`：key 为 `dsh-kmt-balance#dsh-kmt-balance`。
+- `plugins.bundle.config`：key 为 `dsh-kmt-connect`。
+- `plugins.row.config`：key 为 `dsh-kmt-connect#dsh-kmt-connect`。
 - `conversation.composer.dock`：按 `modelSelection.next ?? modelSelection.lastUsed` 判断 provider。
 
 ## API Key 管理
@@ -90,8 +90,8 @@ npm run verify:account # 设置与余额条同步、退出后的旧查询、登�
 npm run verify:keys    # Key 列表/勾选/打码（桩站点）
 npm run verify:routes  # 路由匹配与凭据写入计划
 npm run verify:codec   # 带参数 Remote 的 strict codec 可行性
-npm run pack           # 产出 dist/dsh-kmt-balance-1.0.0.tgz
-dsh plugin --profile desktop add dist/dsh-kmt-balance-1.0.0.tgz
+npm run pack           # 产出 dist/dsh-kmt-connect-1.0.0.tgz
+dsh plugin --profile desktop add dist/dsh-kmt-connect-1.0.0.tgz
 ```
 
 排查用（不需要启动 DSH，直接读 token 文件验证三个接口）：

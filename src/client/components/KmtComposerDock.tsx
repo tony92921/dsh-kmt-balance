@@ -19,7 +19,7 @@
  *    positioned above the pill. A panel rather than permanent rows keeps the
  *    composer from growing a second sidebar.
  *
- * @module dsh-kmt-balance/client/components/KmtComposerDock
+ * @module dsh-kmt-connect/client/components/KmtComposerDock
  */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
@@ -57,7 +57,7 @@ export interface KmtComposerDockFace {
  */
 export type KmtComposerDockProps =
   PropsRuntime<'conversation.composer.dock'>
-  & PropsLocale<'dshKmtBalance'>
+  & PropsLocale<'dshKmtConnect'>
   & InjectFace<KmtComposerDockFace>
 
 /**

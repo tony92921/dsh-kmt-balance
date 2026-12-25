@@ -5,7 +5,7 @@
  * the latest copy in page memory and notifies open chat rows when it changes.
  * No secrets or network credentials live here.
  *
- * @module dsh-kmt-balance/client/model-price-cache
+ * @module dsh-kmt-connect/client/model-price-cache
  */
 
 import type { BalanceRemote, ModelPriceView } from '../shared/balance-rpc'

@@ -9,7 +9,7 @@
  *
  * Usage: `node scripts/verify-host-recovery-policy.mjs`
  *
- * @module dsh-kmt-balance/scripts/verify-host-recovery-policy
+ * @module dsh-kmt-connect/scripts/verify-host-recovery-policy
  */
 
 // Loaded from SOURCE, not `lib/index.js`: the bundle holds static imports of

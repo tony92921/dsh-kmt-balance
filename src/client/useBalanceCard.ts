@@ -10,7 +10,7 @@
  * the Host owns the token. This hook therefore only folds Host outcomes into a
  * view, exactly as the original single-seat component did.
  *
- * @module dsh-kmt-balance/client/useBalanceCard
+ * @module dsh-kmt-connect/client/useBalanceCard
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
